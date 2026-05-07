@@ -1,0 +1,474 @@
+
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ==========================
+% Packages
+% ==========================
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\usetikzlibrary{arrows.meta, positioning}
+
+% ==========================
+% Fonts
+% ==========================
+
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+% ==========================
+% Theme
+% ==========================
+\usetheme{metropolis} % Metropolis
+\usecolortheme{dolphin}
+
+% Colors
+\definecolor{problue}{RGB}{0,8,20}
+\setbeamercolor*{palette primary}{bg=problue, fg=white}
+
+\setbeamercolor{author in head/foot}{bg=problue, fg=white}
+\setbeamercolor{title in head/foot}{bg=problue, fg=white}
+\setbeamercolor{date in head/foot}{bg=problue, fg=white}
+
+% Templates
+
+\setbeamertemplate{section page}{}
+\AtBeginSection[]
+{
+}
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{2ex}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+      \insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber{} / \inserttotalframenumber\hspace{2ex}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% Bib
+
+\addbibresource{references.bib}
+
+% ==========================
+% Presentation infos
+% ==========================
+\title{\textbf{2018 - Fausse alerte de missile à Hawaï}}
+\subtitle{Analyse Statique}
+\author{Gabin Dudillieu}
+\institute{Université Paris Cité}
+\date{Février 2026}
+
+\begin{document}
+
+\frame[plain,noframenumbering]{\titlepage}
+
+\section{Introduction}
+\begin{frame}
+	\frametitle{Présentation de l'incident}
+	\begin{minipage}{0.43\textwidth}
+		\begin{itemize}
+			\item Incident survenu le 13 Janvier 2018 à 8h dans l'état d'Hawaii.
+			\item L’île est placée en alerte en raison de la menace d’un missile balistique.
+			\item Tension avec la Corée du Nord.
+			\item Alarme arrêtée au bout de 38 minutes.
+			\item Il n'y avait finalement aucune menace de missile.
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{alert.jpg}
+	\end{minipage}
+\end{frame}
+
+\section{Cause de l'incident}
+\begin{frame}
+	\frametitle{Cause de l'incident}
+	\begin{minipage}{0.43\textwidth}
+		\begin{itemize}
+			\item Erreur de communication de la \textit{Hawaii Emergency Management Agency} (HI-EMA).
+			\item Incident survenu lors d’un test interne dans le cadre d’une campagne de sensibilisation.
+			\item Alarme enclenchée par erreur par un employé à cause d'une interface utilisateur trompeuse.
+			\item Longue durée de correction (congestion des lignes, manque de coordination, ...).
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.4\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{hi-ema.png}
+	\end{minipage}
+\end{frame}
+
+\section{Impacts de l'accident}
+\begin{frame}
+	\frametitle{Différents impacts}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Impact psychologique et humain.
+		      \vspace{2.0em}
+		\item Impact institutionnel.
+		      \vspace{2.0em}
+		\item Impact financier.
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+\begin{frame}
+	\frametitle{Conséquences psychologiques}
+	\begin{minipage}{0.6\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{stat.png}
+		\vspace{0.3em}
+		\parbox{\linewidth}{\centering
+			{\footnotesize \textit{Statistiques de l'évaluation de l'alerte\\en fonction de l'âge et du niveau d'éducation\\(article de Sage Journal)}}
+		}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.35\textwidth}
+		\begin{itemize}
+			\item Peur et panique générale.
+			      \vspace{0.3em}
+			\item Comportements de survie parfois risqués.
+			      \vspace{0.3em}
+			\item Nombre massif d'appels.
+			      \vspace{0.3em}
+			\item Plusieurs accidents (accident de voiture, infarctus, ...).
+		\end{itemize}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Conséquences institutionnelles}
+	\begin{minipage}{0.43\textwidth}
+		\begin{itemize}
+			\item Perte de confiance et nombreuses critiques.
+			\item Échec de sensibilisation (risques).
+			\item Perte de crédibilité et légitimité auprès des instances gouvernementales.
+			\item Plusieurs démissions (dont le directeur de Hi-EMA).
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{interview.jpg}
+		\vspace{0.3em}
+		\parbox{\linewidth}{\centering
+			{\footnotesize \textit{Interview des responsables de Hi-EMA\\(photo de Ige Digital Center)}}
+		}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Conséquences financières}
+	\begin{minipage}{0.43\textwidth}
+		\begin{itemize}
+			\item Accord à l'amiable avec James Sean Shields (275\,000\ \$)
+			      \vspace{0.5em}
+			\item Coûts indirects :
+			      \begin{itemize}
+				      \item Non quantifiable
+				            \vspace{0.2em}
+				      \item Baisse du budget alloué
+				            \vspace{0.2em}
+				      \item Audits et enquêtes officielles (Rapport contenant des recommandations d’un inspecteur)
+				            \vspace{0.2em}
+				      \item Refonte du système
+				            \vspace{0.2em}
+				      \item Formations et recherches
+			      \end{itemize}
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{shields-refund.png}
+		\vspace{0.3em}
+		\parbox{\linewidth}{\centering
+			{\footnotesize \textit{Règlement de 275000\$ adressé à James S. Shields\\(extrait de LegisScan)}}
+		}
+	\end{minipage}
+\end{frame}
+
+\section{Rapport de l'incident}
+\begin{frame}
+	\frametitle{Rapport : Observations et recommandations}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Interface.
+		      \vspace{2.0em}
+		\item Saturation du réseau.
+		      \vspace{2.0em}
+		\item Couverture des alertes.
+		      \vspace{2.0em}
+		\item Fragilité des infrastructures numériques.
+		      \vspace{2.0em}
+		\item Autres problèmes
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Interface}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Observations :
+		      \begin{itemize}
+			      \item Défaillance de l'interface utilisateur et des contrôles logiciels.
+			            \vspace{0.5em}
+			      \item Distinction non claire entre alertes de test et alertes réelles.
+			            \vspace{0.5em}
+			      \item Alerte réelle pouvant être déclenchée sans confirmation renforcée,\\
+			            sans validation d'un second opérateur et sans mécanisme immédiat\\
+			            d'annulation.
+			            \vspace{0.5em}
+		      \end{itemize}
+		      \vspace{0.8em}
+		\item Recommandations :
+		      \begin{itemize}
+			      \item Séparation visuelle et fonctionnelle stricte entre alertes de tests et alertes réelles.
+			            \vspace{0.5em}
+			      \item Ajout de confirmations explicites.
+			            \vspace{0.5em}
+			      \item Mise en place d'un mécanisme de correction ou d'annulation immédiate.
+		      \end{itemize}
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Saturation des réseaux}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Observations :
+		      \begin{itemize}
+			      \item Réseaux mobiles très vite saturés dus aux nombreux appels.
+			            \vspace{0.5em}
+			      \item Difficultés de communication et coordination.
+			            \vspace{0.5em}
+		      \end{itemize}
+		      \vspace{0.8em}
+		\item Recommandations :
+		      \begin{itemize}
+			      \item Accès prioritaire aux réseaux (GETS, WPS).
+			            \vspace{0.5em}
+			      \item Utilisation du réseau HiWIN.
+			            \vspace{0.5em}
+			      \item Études et déploiement de satellites.
+		      \end{itemize}
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Couverture des alertes}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Observations :
+		      \begin{itemize}
+			      \item Une partie des habitants n'ont pas reçu d'alerte.
+			            \vspace{0.5em}
+			      \item Manque de réseau.
+			            \vspace{0.5em}
+		      \end{itemize}
+		      \vspace{0.8em}
+		\item Recommandations :
+		      \begin{itemize}
+			      \item Diminuer la forte dépendance des systèmes d'alertes au réseau.
+			            \vspace{0.5em}
+			      \item Amélioration du réseau.
+			            \vspace{0.5em}
+			      \item Tests des raisons de la non-réception.
+		      \end{itemize}
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Fragilité des infrastructures numériques}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Observations :
+		      \begin{itemize}
+			      \item Site web de Hi-EMA submergé d'un coup par 40000 connexions.
+			            \vspace{0.5em}
+			      \item Rendu indisponible en quelques minutes.
+			            \vspace{0.5em}
+		      \end{itemize}
+		      \vspace{0.8em}
+		\item Recommandations :
+		      \begin{itemize}
+			      \item Création d'un site statique en cas de crise.
+			            \vspace{0.5em}
+			      \item Réalisation de tests de charges adaptés pour des scénarios de crises.
+		      \end{itemize}
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Autres problèmes}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Manque de formation des équipes.
+		      \vspace{1.0em}
+		\item Manque de coordination entre les agences.
+		      \vspace{1.0em}
+		\item Manque de budget.
+		      \vspace{1.0em}
+		\item Systèmes vieillissants.
+		      \vspace{1.0em}
+		\item Population pas assez préparée.
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\section{Ce qui a été mis en place}
+\begin{frame}
+	\frametitle{Ce qui a été mis en place}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Correction de l'interface et des systèmes logiciels.
+		      \vspace{1.5em}
+		\item Amélioration des systèmes d'alertes.
+		      \vspace{1.5em}
+		\item Renforcement des communications.
+		      \vspace{1.5em}
+		\item Réforme organisationnelle.
+		      \vspace{1.5em}
+		\item Recommandations à long terme.
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Correction de l'interface et des systèmes logiciels}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Séparation désormais claire entre alertes réelles et de test.
+		      \vspace{1.0em}
+		\item Confirmations multiples et validation par un autre opérateur.
+		      \vspace{1.0em}
+		\item Création d'un bouton "false alarm" pour annuler une alerte et envoyer un message correctif.
+		      \vspace{1.0em}
+		\item Envoi de l'alerte en passant par IPAWS (système fédéral).
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Amélioration des systèmes d'alertes}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Renforcement de la coordination avec la SECC.
+		      \vspace{1.5em}
+		\item Etudes sur la couverture WEA.
+		      \vspace{1.5em}
+		\item Collaboration avec plusieurs opérateurs mobiles
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Renforcement des communications}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Déploiement progressif de GETS et WPS.
+		      \vspace{1.5em}
+		\item Déploiement progressif du réseau HiWIN.
+		      \vspace{1.5em}
+		\item Etudes de solutions satellitaires.
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Réforme organisationnelle}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Révisions des procédures d'urgence.
+		      \vspace{1.5em}
+		\item Formation.
+		      \vspace{1.5em}
+		\item Nouvelle direction.
+		      \vspace{1.5em}
+		\item Clarification des responsabilités hiérarchiques.
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Recommandations à long terme}
+	\vfill
+	\large
+	\begin{itemize}
+		\item Création d'un centre de commandement pour coordonner les agences (Hi-EMA, défense civile, police et pompiers, ...).
+		      \vspace{1.5em}
+		\item Renforcement des équipes pour détecter et gérer les menaces.
+		      \vspace{1.5em}
+		\item Renforcement des infrastructures logicielles.
+		      \vspace{1.5em}
+		\item Système d'évaluation régulier pour les infrastructures et procédures d'urgence.
+	\end{itemize}
+	\normalsize
+	\vfill
+\end{frame}
+
+\section{Conclusion}
+\begin{frame}
+	\vfill
+	\centering
+	\Huge
+	Conclusion
+	\normalsize
+	\vfill
+\end{frame}
+
+\nocite{wiki}
+\nocite{igedigitalcenter}
+\nocite{legiscan}
+\nocite{civilbeat}
+\nocite{hawaiinewsnow1}
+\nocite{hawaiinewsnow2}
+\nocite{hawaiipublicradio}
+\nocite{upi}
+\nocite{sage}
+\nocite{report}
+
+\begin{frame}[allowframebreaks]{Bibliographie}
+	\printbibliography
+\end{frame}
+
+\end{document}

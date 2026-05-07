@@ -1,0 +1,172 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{wiki}{online}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{2018 Hawaii false missile alert}
+      \verb{urlraw}
+      \verb https://en.wikipedia.org/wiki/2018_Hawaii_false_missile_alert
+      \endverb
+      \verb{url}
+      \verb https://en.wikipedia.org/wiki/2018_Hawaii_false_missile_alert
+      \endverb
+    \endentry
+    \entry{hawaiipublicradio}{online}{}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{False Missile Alert Investigation Released: Miyagi Resigns}
+      \verb{urlraw}
+      \verb https://www.hawaiipublicradio.org/government-politics/2018-01-30/false-missile-alert-investigation-released-miyagi-resigns
+      \endverb
+      \verb{url}
+      \verb https://www.hawaiipublicradio.org/government-politics/2018-01-30/false-missile-alert-investigation-released-miyagi-resigns
+      \endverb
+    \endentry
+    \entry{report}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=32eda1dc138e561bdb4b433ec623e072}{%
+           family={Hara},
+           familyi={H\bibinitperiod},
+           given={Brigadier\bibnamedelimb General\bibnamedelimb Kenneth\bibnamedelima S.},
+           giveni={B\bibinitperiod\bibinitdelim G\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{32eda1dc138e561bdb4b433ec623e072}
+      \strng{fullhash}{32eda1dc138e561bdb4b433ec623e072}
+      \strng{bibnamehash}{32eda1dc138e561bdb4b433ec623e072}
+      \strng{authorbibnamehash}{32eda1dc138e561bdb4b433ec623e072}
+      \strng{authornamehash}{32eda1dc138e561bdb4b433ec623e072}
+      \strng{authorfullhash}{32eda1dc138e561bdb4b433ec623e072}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{ALL-HAZARDS PREPAREDNESS IMPROVEMENT ACTION PLAN AND REPORT}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://journals.sagepub.com/doi/10.1177/2056305121999661#fn4-2056305121999661
+      \endverb
+      \verb{url}
+      \verb https://journals.sagepub.com/doi/10.1177/2056305121999661#fn4-2056305121999661
+      \endverb
+    \endentry
+    \entry{upi}{online}{}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{Hawaii EMA officer who issued false missile alert fired}
+      \verb{urlraw}
+      \verb https://www.upi.com/Top_News/US/2018/01/30/Hawaii-EMA-officer-who-issued-false-missile-alert-fired/8081517333624/
+      \endverb
+      \verb{url}
+      \verb https://www.upi.com/Top_News/US/2018/01/30/Hawaii-EMA-officer-who-issued-false-missile-alert-fired/8081517333624/
+      \endverb
+    \endentry
+    \entry{igedigitalcenter}{online}{}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{Incident Leads to Major Reforms to HI-EMA Alert System}
+      \verb{urlraw}
+      \verb https://igedigitalcenter.org/action/2018-hawaii-false-missile-alert
+      \endverb
+      \verb{url}
+      \verb https://igedigitalcenter.org/action/2018-hawaii-false-missile-alert
+      \endverb
+    \endentry
+    \entry{civilbeat}{online}{}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{It’s Your Money: \$275,000 For Heart Attack Caused By False Missile Alert}
+      \verb{urlraw}
+      \verb https://www.civilbeat.org/2025/02/its-your-money-275000-for-heart-attack-caused-by-false-missile-alert/
+      \endverb
+      \verb{url}
+      \verb https://www.civilbeat.org/2025/02/its-your-money-275000-for-heart-attack-caused-by-false-missile-alert/
+      \endverb
+    \endentry
+    \entry{hawaiinewsnow1}{online}{}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{It’s Your Money: \$275,000 For Heart Attack Caused By False Missile Alert}
+      \verb{urlraw}
+      \verb https://www.hawaiinewsnow.com/2026/01/13/hawaii-marks-8-years-since-false-missile-alert-terrified-residents/
+      \endverb
+      \verb{url}
+      \verb https://www.hawaiinewsnow.com/2026/01/13/hawaii-marks-8-years-since-false-missile-alert-terrified-residents/
+      \endverb
+    \endentry
+    \entry{legiscan}{online}{}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{Legiscan Judgements against the state}
+      \verb{urlraw}
+      \verb https://legiscan.com/HI/text/HB990/2025
+      \endverb
+      \verb{url}
+      \verb https://legiscan.com/HI/text/HB990/2025
+      \endverb
+    \endentry
+    \entry{hawaiinewsnow2}{online}{}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{Man who had a heart attack during false missile scare sues state}
+      \verb{urlraw}
+      \verb https://www.hawaiinewsnow.com/2018/11/28/man-who-had-heart-attack-during-false-missile-scare-files-suit/
+      \endverb
+      \verb{url}
+      \verb https://www.hawaiinewsnow.com/2018/11/28/man-who-had-heart-attack-during-false-missile-scare-files-suit/
+      \endverb
+    \endentry
+    \entry{sage}{online}{}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labeldatesource}{nodate}
+      \field{labeltitlesource}{title}
+      \field{title}{THIS IS NOT A DRILL: Mobile Telephony, Information Verification, and Expressive Communication During Hawaii’s False Missile Alert}
+      \verb{urlraw}
+      \verb https://journals.sagepub.com/doi/10.1177/2056305121999661#fn4-2056305121999661
+      \endverb
+      \verb{url}
+      \verb https://journals.sagepub.com/doi/10.1177/2056305121999661#fn4-2056305121999661
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
