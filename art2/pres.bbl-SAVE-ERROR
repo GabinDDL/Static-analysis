@@ -1,0 +1,138 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{jeffrey2005fully}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=379daa727a5d7fd1d15bca2e505c3b9f}{%
+           family={Jeffrey},
+           familyi={J\bibinitperiod},
+           given={Alan},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84b896c7e9c21ad72a67b49dffc0d156}{%
+           family={Rathke},
+           familyi={R\bibinitperiod},
+           given={Julian},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{fullhash}{8394eed330721dd50393a985e75e3e29}
+      \strng{fullhashraw}{8394eed330721dd50393a985e75e3e29}
+      \strng{bibnamehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authorbibnamehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authornamehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authorfullhash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authorfullhashraw}{8394eed330721dd50393a985e75e3e29}
+      \field{extraname}{1}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Theoretical Computer Science}
+      \field{number}{1-3}
+      \field{title}{A fully abstract may testing semantics for concurrent objects}
+      \field{volume}{338}
+      \field{year}{2005}
+      \true{nocite}
+      \field{pages}{17\bibrangedash 63}
+      \range{pages}{47}
+    \endentry
+    \entry{jeffrey2005java}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=379daa727a5d7fd1d15bca2e505c3b9f}{%
+           family={Jeffrey},
+           familyi={J\bibinitperiod},
+           given={Alan},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84b896c7e9c21ad72a67b49dffc0d156}{%
+           family={Rathke},
+           familyi={R\bibinitperiod},
+           given={Julian},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{fullhash}{8394eed330721dd50393a985e75e3e29}
+      \strng{fullhashraw}{8394eed330721dd50393a985e75e3e29}
+      \strng{bibnamehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authorbibnamehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authornamehash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authorfullhash}{8394eed330721dd50393a985e75e3e29}
+      \strng{authorfullhashraw}{8394eed330721dd50393a985e75e3e29}
+      \field{extraname}{2}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{European symposium on programming}
+      \field{title}{Java Jr: Fully abstract trace semantics for a core Java language}
+      \field{year}{2005}
+      \true{nocite}
+      \field{pages}{423\bibrangedash 438}
+      \range{pages}{16}
+    \endentry
+    \entry{PLSLab}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a7ce6e200d41b1368a3b755400bc3e9d}{%
+           family={{PLS Lab}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{fullhash}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{fullhashraw}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{bibnamehash}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{authorbibnamehash}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{authornamehash}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{authorfullhash}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \strng{authorfullhashraw}{a7ce6e200d41b1368a3b755400bc3e9d}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labeldatesource}{nodate}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.pls-lab.org/}}
+      \field{title}{Programming, Logic and Semantics Lab}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.pls-lab.org/
+      \endverb
+      \verb{url}
+      \verb https://www.pls-lab.org/
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

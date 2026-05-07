@@ -1,0 +1,6 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+q Enq(x) A
+q Enq(y) B
+q Ok() A
+q Ok() B
+\end{MintedVerbatim}

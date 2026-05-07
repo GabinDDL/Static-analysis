@@ -1,0 +1,825 @@
+
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ==========================
+% Packages
+% ==========================
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathpartir}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{minted}
+\usepackage{cancel}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{stmaryrd}
+\usepackage[normalem]{ulem}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{arrows.meta, positioning}
+
+% ==========================
+% Fonts
+% ==========================
+
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+% ==========================
+% Theme
+% ==========================
+\usetheme{metropolis} % Metropolis
+\usecolortheme{dolphin}
+
+% Colors
+\definecolor{problue}{RGB}{0,8,20}
+\setbeamercolor*{palette primary}{bg=problue, fg=white}
+
+\setbeamercolor{author in head/foot}{bg=problue, fg=white}
+\setbeamercolor{title in head/foot}{bg=problue, fg=white}
+\setbeamercolor{date in head/foot}{bg=problue, fg=white}
+
+% Templates
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.31\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{2ex}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+      \insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber{} / \inserttotalframenumber\hspace{2ex}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% Macro pour testing preorder
+\newcommand{\testpre}{%
+  \mathrel{\mkern4.5mu\!\raisebox{0.3ex}{$\sqsubset$}\mkern-10mu\!\raisebox{-0.5ex}{$\sim$}_{test}}%
+}
+
+% Macro pour may testing preorder
+\newcommand{\maypre}{%
+  \mathrel{\mkern4.5mu\!\raisebox{0.3ex}{$\sqsubset$}\mkern-10mu\!\raisebox{-0.5ex}{$\sim$}_{may}}%
+}
+
+% Bib
+
+\addbibresource{references.bib}
+
+% ==========================
+% Presentation infos
+% ==========================
+\title{\textbf{Une sémantique de may testing\\
+totalement abstraite pour les objets concurrents}}
+\subtitle{Analyse Statique}
+\author{Gabin Dudillieu}
+\institute{Université Paris Cité}
+\date{Mars 2026}
+
+\begin{document}
+
+\frame[plain,noframenumbering]{\titlepage}
+
+\begin{frame}[t]{Auteurs (1/2)}
+	\begin{minipage}{0.55\textwidth}
+		\vspace{0.3cm}
+		\begin{itemize}
+			\item Travaillait à l'Université DePaul à Chicago.
+			      \vspace{0.3cm}
+			\item Était affilié à l'entreprise Alcatel-Lucent.
+			      \vspace{0.3cm}
+			\item A publié des articles sur :
+			      \vspace{0.1cm}
+				  \begin{itemize}
+						\item \textit{Full Abstraction for Polymorphic Pi-Calculus},
+						\vspace{0.1cm}
+						\item \textit{A Theory of Bisimulation for a Fragment of Concurrent ML with Local Names},
+						\vspace{0.1cm}
+						\item \textit{Secrecy Despite Compromise: Types, Cryptography, and the Pi‑Calculus},
+						\vspace{0.1cm}
+						\item \textit{Functional Reactive Programming with Nothing but Promises}.
+				  \end{itemize}
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.4\textwidth}
+		\centering
+		\vspace{0.25cm}
+		\includegraphics[width=0.4\linewidth]{alan.png}\\
+		{\small \textbf{Alan Jeffrey}}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}[t]{Auteurs (2/2)}
+    \begin{minipage}{0.4\textwidth}
+		\centering
+		\vspace{0.25cm}
+		\includegraphics[width=0.4\linewidth]{julian.png}\\
+		{\small \textbf{Julian Rathke}}
+	\end{minipage}
+    \hfill
+	\begin{minipage}{0.52\textwidth}
+		\vspace{0.3cm}
+		\begin{itemize}
+			\item Travaillait à l'Université de Sussex au Royaume-Uni.
+			      \vspace{0.3cm}
+			\item Est actuellement professeur à l'Université de Southampton.
+			      \vspace{0.3cm}
+			\item A publié des articles sur :
+			      \vspace{0.1cm}
+				  \begin{itemize}
+						\item \textit{Permission-based Separation Logic for Message-Passing Concurrency},
+						\vspace{0.1cm}
+						\item \textit{Deriving Structural Labelled Transitions for Mobile Ambients},
+						\vspace{0.1cm}
+						\item \textit{Compositional Reachability in Petri Nets},
+						\vspace{0.1cm}
+						\item \textit{Preemptive Type Checking in Dynamically Typed Languages}.
+				  \end{itemize}
+		\end{itemize}
+	\end{minipage}
+	\hspace{0.3cm}
+\end{frame}
+
+\begin{frame}{Motivation (1/2)}
+\centering
+\Large
+\begin{tikzpicture}[
+    node distance=1.8cm,
+    every node/.style={draw, rectangle, minimum width=3cm, minimum height=0.8cm}
+]
+
+\onslide<1->{
+\node (a) {Réalisation d'optimisations pour un compilateur};
+}
+
+\onslide<2->{
+\node (b) [below of=a] {\textcolor{ForestGreen}{Les tests d'unitaires et d'intégrations passent}};
+\draw[->] (a) -- (b);
+}
+
+\onslide<3->{
+\node (c) [below of=b] {Les optimisations sont ajoutés à la version stable};
+\draw[->] (b) -- (c);
+}
+
+\onslide<4->{
+\node (d) [below of=c] {\textcolor{red}{Un système critique vient de subir un deadlock}};
+\draw[->] (c) -- (d);
+}
+
+\end{tikzpicture}
+
+\end{frame}
+
+\begin{frame}{Motivation (2/2)}
+\centering
+\Large
+
+On veut pouvoir montrer dans un contexte de concurrence que,
+pour un programme $P_1$, et sa version transformée $P_2$,\\
+$P_2$ a le même comportement que $P_1$.
+
+\end{frame}
+
+\begin{frame}
+\centering
+\Large
+
+Une sémantique de may testing\\
+totalement abstraite\\
+\alert<2>{pour les objets concurrents}
+
+\end{frame}
+
+\begin{frame}[t, fragile]{Systèmes concurrents}
+	\vspace{0.2cm}
+	\Large\textbf{Définition :}
+	\large Collection d'unités d'exécution séquentielles (processus, threads, ...)
+	progressant parallèlement et communiquant à travers des objets partagés et typés.
+	\vspace{0.2cm}\\
+	Chaque objet concurrent possède un type définissant un ensemble de valeurs possibles, et un ensemble d'opérations.
+	\vspace{0.5cm}\\
+	\onslide<2>
+	\Large\textbf{Exemple d'historique :}
+	\large
+	\begin{minted}{text}
+q Enq(x) A
+q Enq(y) B
+q Ok() A
+q Ok() B
+	    \end{minted}
+\end{frame}
+
+\begin{frame}[t, fragile]{Exemple d'$\cancel{\text{historique}} \rightarrow \text{Trace en UML (1/2)}$}
+\begin{minipage}{0.37\textwidth}
+\begin{minted}[fontsize=\footnotesize]{java}
+class IntRef {
+    int value = 0;
+
+    int get() {
+        return value;
+    }
+
+    void set(int newValue) {
+        this.value = newValue;
+    }
+}
+
+void main() {
+    IntRef ref = new IntRef();
+    ref.set(5);
+    ref.get();
+}
+\end{minted}
+\end{minipage}
+\onslide<2->{
+\hfill
+\begin{minipage}{0.07\textwidth}
+\centering
+\begin{tikzpicture}
+\draw[->, line width=1.5pt] (-6,0) -- (-4,0) node[midway, above]{Trace};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.55\linewidth]{UML1.png}\
+\end{minipage}
+}
+\end{frame}
+
+\begin{frame}[t, fragile]{Exemple d'$\cancel{\text{historique}} \rightarrow \text{Trace en UML (2/2)}$}
+\begin{minipage}{0.25\textwidth}
+\begin{minted}[fontsize=\footnotesize]{java}
+class A {
+    B b = new B();
+
+    String f() {
+        b.g();
+        return "a";
+    }
+}
+
+class B {
+    String g() {
+        return "b";
+    }
+}
+
+void main() {
+    A a = new A();
+    a.f();
+}
+\end{minted}
+\end{minipage}
+\onslide<2->{
+\hfill
+\begin{minipage}{0.07\textwidth}
+\centering
+\begin{tikzpicture}
+\draw[->, line width=1.5pt] (-6,0) -- (-4,0) node[midway, above]{Trace};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\hspace{0.3cm}
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.9\linewidth]{UML2.png}\
+\end{minipage}
+}
+\end{frame}
+
+\begin{frame}[t, fragile]{Exemple de trace textuelle}
+\begin{minipage}{0.45\textwidth}
+\centering
+\vspace{1.0cm}
+\includegraphics[width=0.9\linewidth]{UML2.png}\
+\end{minipage}
+\hfill
+\begin{minipage}{0.07\textwidth}
+\centering
+\vspace{1.0cm}
+\begin{tikzpicture}
+\draw[<->, line width=1.5pt] (-6,0) -- (-4,0) node[midway, above]{};
+\end{tikzpicture}
+\end{minipage}
+\hspace{1.1cm}
+\hfill
+\begin{minipage}{0.2\textwidth}
+\centering
+\vspace{1.0cm}
+\begin{minted}{text}
+<call a.f()>?
+<call b.g()>!
+<return "b">?
+<return "a">!
+\end{minted}
+\end{minipage}
+\hspace{0.6cm}
+\end{frame}
+
+
+\begin{frame}[t, fragile]{Exemple de trace avec concurrence}
+\begin{minipage}{0.42\textwidth}
+\centering
+\vspace{1.0cm}
+\includegraphics[width=0.6\linewidth]{UML3.png}\
+\end{minipage}
+\begin{minipage}{0.07\textwidth}
+\centering
+\vspace{1.0cm}
+\begin{tikzpicture}
+\draw[<->, line width=1.5pt] (-6,0) -- (-4,0) node[midway, above]{};
+\end{tikzpicture}
+\end{minipage}
+\hspace{0.8cm}
+\hfill
+\begin{minipage}{0.3\textwidth}
+\centering
+\vspace{1.0cm}
+\begin{minted}{text}
+thread1<call ref.set(5)>?
+thread2<call ref.get()>?
+thread2<return 5>!
+thread1<return>!
+\end{minted}
+\end{minipage}
+\hspace{0.6cm}
+\end{frame}
+
+\begin{frame}[t]{Composants formels du système concurrent}
+	\vspace{1.0cm}
+	\large
+	Pour raisonner sur ce système concurrent, l'article introduit formellement :
+	\begin{itemize}
+	    \item Un langage minimal avec des objets et des threads ;
+		\vspace{0.1cm}
+		\item Un système de type ;
+		\vspace{0.1cm}
+		\item Une sémantique opérationnelle ;
+		\vspace{0.1cm}
+		\item Une définition formelle de la sémantique des traces.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+\Large
+
+\alert<1>{Une sémantique de may testing}\\
+totalement abstraite\\
+pour les objets concurrents
+
+\end{frame}
+
+\begin{frame}[t]{Sémantique par tests}
+\vspace{0.2cm}
+	\Large\textbf{Définition :}
+	\large Donne un sens au programme en observant son comportement
+	à l'exécution lorsqu'il interagit avec des tests externes.
+	\vspace{0.5cm}\\
+	\Large\textbf{Exemples de comportements observables :}
+	\large
+	\begin{itemize}
+	    \item Résultat final
+		\item Trace d'exécution
+		\item Réalisation d'une action
+		\item Réussite d'un test
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[t, fragile]{Préordre pour les tests}
+\vspace{1.8cm}
+\large Il est possible de définir un préordre tel que :
+\begin{equation*}
+\begin{aligned}
+& \text{Pour n'importe quel test T, } P_1 \testpre P_2\text{ si et seulement si }\\
+& P_1 \text{ au moins les mêmes comportements que } P_2 \text{ lors de l'interaction avec } T.
+\end{aligned}
+\end{equation*}
+\end{frame}
+
+\begin{frame}[t, fragile]{Exemple sur le préordre pour les tests}
+\begin{minipage}{0.35\textwidth}
+\begin{listing}[H]
+\captionsetup{position=above}
+\caption*{\textbf{Code du programme }\(\mathbf{P_1}\)}
+	\begin{minted}[fontsize=\footnotesize]{java}
+class IntRef {
+  int value = 0;
+  int get() {
+      return value;
+  }
+}
+	\end{minted}
+	\end{listing}
+\vspace{-1.0em}
+	\begin{listing}[H]
+
+\captionsetup{position=above}
+\caption*{\textbf{Code du programme }\(\mathbf{P_2}\)}
+\begin{minted}[fontsize=\footnotesize]{java}
+class IntRef {
+  int value = 1;
+  int get() {
+      return value;
+  }
+}
+\end{minted}
+\end{listing}
+	\end{minipage}
+	\hspace{1.8cm}
+	\begin{minipage}{0.5\textwidth}
+	\begin{listing}[H]
+\captionsetup{position=above}
+\caption*{\textbf{Code du test }\(\mathbf{T}\)}
+\begin{minted}[fontsize=\footnotesize]{java}
+void main() {
+    IntRef ref = new IntRef();
+    return ref.get();
+}
+\end{minted}
+\end{listing}
+\vspace{0.7cm}
+
+\onslide<2>
+Le test $T$ appliqué à $P_1$ donne le résultat $0$.\\
+Le test $T$ appliqué à $P_2$ donne le résultat $1$.\\
+
+Par conséquent $P_1 \not\testpre P_2$.
+\vspace{1.1cm}
+\end{minipage}
+\end{frame}
+
+\begin{frame}[t]{Sémantique de may testing}
+    \vspace{0.2cm}
+	\Large\textbf{Définition de may test :}
+	\large Un test sur un programme peut réussir s'il existe
+	une exécution possible telle que celui-ci réussit.
+	\vspace{0.9cm}\\
+	\Large\textbf{Définition du préordre "may" :}
+	\large
+	\vspace{0.3cm}\\
+	On peut définir le préordre $\maypre$ tel que :
+	\begin{equation*}
+	\begin{array}{c}
+	    \text{Pour n'importe quel test T bien typé, }
+		\\[0.2em] P_1 \maypre P_2 \iff \\[0.2em]
+		\text{si } P_1 \parallel T \text{ possède au moins une exécution qui réussit le test,} \\[0.2em]
+		\text{alors } P_2 \parallel T \text{ aussi}.
+	\end{array}
+	\end{equation*}
+\end{frame}
+
+\begin{frame}
+\centering
+\Large
+
+Une sémantique de may testing\\
+\alert<1>{totalement abstraite}\\
+pour les objets concurrents
+
+\end{frame}
+
+\begin{frame}[t]{Abstraction totale}
+\vspace{0.3cm}
+	\large Soient $S$ et $T$ deux langages ou modèles de langages de programmation.
+\vspace{0.3cm}\\
+	Soit $\approx_S$ et $\approx_T$ 2 notions d'équivalence de programme sur $S$ et $T$.
+\vspace{0.3cm}\\
+	Soit $\llbracket - \rrbracket$ une transformation de $S$ vers $T$.
+\vspace{0.3cm}\\
+	Cette transformation est une abstraction totale pour n'importe quel programme $P_1$ et $P_2$
+	de $S$ si :\\
+	\begin{equation*}
+	\begin{aligned}
+	& P_1 \approx_S P_2 \iff \llbracket P_1 \rrbracket \approx_T \llbracket P_2 \rrbracket
+	\end{aligned}
+	\end{equation*}
+\end{frame}
+
+\begin{frame}[t]{Trace comme abstraction totale}
+\large
+Soit un programme $P$.
+\vspace{0.3cm}\\
+En définissant les possibles exécutions de $P \overset{s}{\Rightarrow} P'$ avec $s$
+les traces d'exécution, on écrit $\mathrm{Traces}(P)$ l'ensemble des traces possibles de $P$.
+\vspace{0.6cm}\\
+Le but de l'article est de montrer que la transformation $\mathrm{Traces}$ est une abstraction
+totale, et donc que :\\
+\Large
+\begin{equation*}
+\begin{aligned}
+\mathbf{P_1 \maypre P_2 \iff \mathrm{\mathbf{Traces}}(P_1) \subseteq \mathrm{\mathbf{Traces}}(P_2)}
+\end{aligned}
+\end{equation*}
+\end{frame}
+
+
+\begin{frame}[t]{Syntaxe simplifiée du langage minimal}
+\large
+\vspace{0.3cm}
+\[
+\begin{array}{l l l}
+\text{(Composants)} &  C & \coloneqq n[O]
+    \mid n\langle t \rangle
+    \mid C \parallel C
+    \mid \cdots \\[0.5em]
+\text{(Objets)} & O & \coloneqq [l=M; \cdots ;l=M] \\[0.5em]
+\text{(Méthodes)} & M & \coloneqq \lambda(x:T,\cdots,x:T).\langle t \rangle \\[0.5em]
+\text{(Threads)} & t & \coloneqq \nu
+    \mid \text{stop}
+    \mid \text{let } x : T = e \text{ in } t \\[0.5em]
+\text{(Expressions)} & e & \coloneqq
+    \mid \nu.l(\nu,\cdots,\nu)
+    \mid n.l \Rightarrow M
+    \mid \text{new}[O]
+    \mid \text{new}[t]
+    \mid \cdots \\[0.5em]
+\text{(Valeurs)} & \nu & \coloneqq x \mid n
+\end{array}
+\]
+\end{frame}
+
+\begin{frame}[t]{Système de types}
+\Large\textbf{Différents types :}
+\large
+\[
+\begin{array}{lll}
+\text{(Types)} & T &\coloneqq \text{none}
+    \mid \text{thread}
+    \mid [l:L,\cdots,l:L]
+    \mid \cdots \\[0.5em]
+\text{(Types des méthodes)} & L &\coloneqq (T,\cdots,T)\rightarrow T
+\end{array}
+\]
+\onslide<2>
+\vspace{0.3cm}\\
+\Large\textbf{Exemple de règle de typage pour $\Delta \vdash (C_1 \parallel C_2) : \Theta$:}
+\vspace{0.2cm}\\
+\[
+\frac{\Delta, \Theta_2 \vdash C_1 : \Theta_1 \quad \Delta, \Theta_1 \vdash C_2 :
+\Theta_2}{\Delta \vdash (C_1 \parallel C_2) : (\Theta_1, \Theta_2)}
+\]
+\end{frame}
+
+\begin{frame}[t]{Sémantique opérationnelle (1/2)}
+\Large\textbf{Relations de réduction :}
+\large
+\begin{itemize}
+    \item $C \xrightarrow{\beta} C'$ quand $C$ peut réduire vers $C'$
+    par un thread agissant indépendamment d'autres threads ou objets.
+    \[
+    n\langle\text{let } x : T = \nu \text{ in } t\rangle \; \xrightarrow{\beta} \;
+    n\langle\nu/x\rangle \qquad \text{(Exemple d'un axiome pour } \xrightarrow{\beta} \text{)}
+    \]
+    \item $C \xrightarrow{\tau} C'$ quand $C$ peut réduire vers $C'$ par une interaction
+    entre un thread et un objet.
+    \[
+    \begin{array}{rcl}
+    p[O] \parallel n\langle\text{let } x : T = p.l(\vec{\nu}) \text{ in } t\rangle
+    & \; \xrightarrow{\tau} \; &
+    p.[O] \parallel n\langle\text{let } x : T = O.l(p)(\vec{\nu}) \text{ in } t\rangle
+    \\[0.5em]
+    p[O] \parallel n\langle\text{let } x : T = p.l \Leftarrow M \text{ in } t\rangle
+    & \; \xrightarrow{\tau} \; &
+    p.[O.l \Leftarrow M] \parallel n\langle\text{let } x : T = p \text{ in } t\rangle
+    \end{array}
+    \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Sémantique opérationnelle (2/2)}
+\large
+On peut écrire $C \Rightarrow C'$ si et seulement si $C$ peut se réduire en une séquence de réductions $\xrightarrow{\beta}$
+et $\xrightarrow{\tau}$ vers $C'$
+\vspace{0.3cm}\\
+\Large\textbf{Exemple de $C \Rightarrow C'$ :}
+\vspace{0.2cm}
+\large
+\[
+\begin{array}{rl}
+C \equiv & \text{IntRef}(0) \parallel  n\langle \text{IntRef}.\text{set}(5); stop\rangle \\[0.5em]
+& \xrightarrow{\tau} \text{IntRef}(0) \parallel n\langle \text{IntRef}.\text{value} \coloneqq 5; stop \rangle \\[0.5em]
+& \xrightarrow{\tau} \text{IntRef}(5) \parallel n\langle \text{IntRef}; stop \rangle \\[0.5em]
+& \xrightarrow{\beta} \text{IntRef}(5) \parallel n\langle stop \rangle \equiv C'
+\end{array}
+\]
+\end{frame}
+
+\begin{frame}[t]{Sémantique de test}
+\large
+Soit barb le type $[\text{succ} : () \rightarrow none]$ tel qu'un test est réussi s'il
+communique sur un objet de type barb via la méthode succ.
+\vspace{0.1cm}
+\begin{itemize}
+    \item Un composant $C$ est fortement "barbs" pour $b : barb$, écrit $C \downarrow_b$
+    si et seulement si :
+    \[
+    C \equiv C' \parallel n\langle\text{let } x : \text{ none} = b.\text{succ}() \text{ in } t\rangle
+    \]
+    \item Un composant $C$ est "barbs" pour $b : barb$, écrit $C \Downarrow_b$ si et seulement si:
+    \[
+    \exists C' \text{ tel que } C \Rightarrow C' \text{ et } C' \downarrow_b
+    \]
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Préordre may}
+\large
+Soient $C_1$ et $C_2$ bien typés.
+\vspace{0.3cm}\\
+On peut définir le préordre $\maypre$ pour les composants :
+\vspace{0.3cm}
+    \[
+    \begin{array}{c}
+    C_1 \maypre C_2 \\[0.2em]
+    \Longleftrightarrow  \\[0.2em]
+    \text{Pour n'importe quel } C \text{ bien typé }\\[0.2em]
+    \text{tel que }
+   C \text{ a accès à un objet } b : \text{barb}, \\[0.2em]
+   \text{si }(C_1 \parallel C) \Downarrow_b \text{ alors } (C_2 \parallel C) \Downarrow_b
+   \end{array}
+   \]
+\end{frame}
+
+\begin{frame}[t]{Formalisation des traces (1/2)}
+\begin{center}
+\only<1>{\includegraphics[width=1\textwidth]{trace1.png}}
+\only<2>{\includegraphics[width=1\textwidth]{trace2.png}}
+\only<3>{\includegraphics[width=1\textwidth]{trace3.png}}
+\only<4>{\includegraphics[width=1\textwidth]{trace4.png}}
+\only<5>{\includegraphics[width=1\textwidth]{trace5.png}}
+\only<6>{\includegraphics[width=1\textwidth]{trace6.png}}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Formalisation des traces (2/2)}
+\large On peut définir un système de transitions étiquetés :
+\[
+\begin{array}{lll}
+\text{(Étiquettes basiques)} & b & \coloneqq n\langle\text{call }p.l(\vec{\nu})\rangle
+\mid n\langle\text{return }\nu\rangle \\[0.5em]
+\text{(Etiquettes)} & e & \coloneqq b! \mid b? \\[0.5em]
+\text{(Traces)} & s & \coloneqq e \cdots e
+\end{array}
+\]
+\large Et des axiomes comme par exemple :
+\[
+\begin{array}{rcl}
+C \parallel n\langle\text{let } x = p.l(\vec{\nu}) \text{ in } t \rangle
+& \xrightarrow{n\langle\text{call }p.l(\vec{\nu})\rangle !} &
+C \parallel n\langle \text{let } x = \text{block in } t\rangle \\[0.5em]
+C \parallel n\langle\text{let } x = \text{block in } t \rangle
+& \xrightarrow{n\langle\text{return }\nu\rangle ?} &
+C \parallel n\langle t[\nu/x] \rangle
+\end{array}
+\]
+On définit $\text{Traces}(C) = \{s \mid C \xrightarrow{s} C'\}$
+\end{frame}
+
+\begin{frame}[t]{Correction des traces pour le may testing (1/4)}
+\large On veut d'abord montrer:
+\[
+\text{Si Traces}(C_1) \subseteq \text{Traces}(C_2) \text{ alors } C_1 \maypre C_2
+\]
+\vspace{0.1cm}\\
+Comme les traces rajoutent des extensions au langage (block et return),\\
+il faut un opérateur de merge $\wedge\wedge$ pour pouvoir enlever les attentes et
+obtenir à nouveau un programme exécutable.
+\vspace{0.2cm}\\
+Avec celui-ci, on peut faire des transitions entre programmes avec et sans extensions,
+par le résultat :
+\[
+C_1 \parallel C_2 \equiv C_1 \wedge\wedge C_2
+\]
+\end{frame}
+
+\begin{frame}[t]{Correction des traces pour le may testing (2/4)}
+\vspace{0.5cm}
+\large Pour passer d'une trace à une exécution et inversement, on utilise
+le résultat suivant qui permet de décomposer / recomposer des traces :
+\[
+\begin{array}{c}
+\text{Si on exécute }C_1 \parallel C_2 \Rightarrow C',
+\text{on peut trouver une trace }s \\[0.2em]
+\text{ tel que } C_1 \xrightarrow{s} C_1' \text{ et } C_2' \xrightarrow{\bar{s}} C_2,
+\text {avec } C_1' \parallel C_2' \equiv C'
+\end{array}
+\]
+\vspace{0.2cm}
+\[
+\begin{array}{c}
+\text{Si on a } C_1 \xrightarrow{s} C_1' \text{ et } C_2 \xrightarrow{s} C_2',
+\text{ alors } C \Rightarrow C' \text{ avec } C' = C_1' \parallel C_2'
+\end{array}
+\]
+\end{frame}
+
+\begin{frame}[t]{Correction des traces pour le may testing (3/4)}
+\vspace{1.2cm}
+\large Avec ce résultat, il est possible de déduire le corollaire suivant :
+\vspace{0.3cm}\\
+\[
+\begin{array}{c}
+\text{Pour } C_1 \parallel C_2 \equiv C \text{ tel que } C \Downarrow_b, \\[0.2em]
+\text{il existe } s \text{ tel que } C_1 \xrightarrow{s} C_1' \text{ et }
+C_2 \xrightarrow{\bar{s}} C_2' \text{ avec } C_1' \downarrow_b \text{ ou } C_2'\downarrow_b
+\end{array}
+\]
+\end{frame}
+
+\begin{frame}[t]{Correction des traces pour le may testing (4/4)}
+\large On suppose que $\text{Traces}(C_1) \subseteq \text{Traces}(C_2)$
+et que l'on a $C_1 \parallel C \Downarrow_b$.
+\vspace{0.2cm}\\
+Il faut montrer que $C_2 \parallel C \Downarrow_b$.
+\vspace{0.2cm}\\
+Par le corollaire précédent, comme $C_1 \parallel C \Downarrow_b$ on a qu'il existe $s$
+tel que
+$C_1 \xrightarrow{s} C_1' \text{ et }
+C \xrightarrow{\bar{s}} C' \text{ avec } C_1' \downarrow_b \text{ ou } C_2' \downarrow_b$
+\begin{itemize}
+    \item Si $C_1' \downarrow_b$, alors il existe une étiquette $e$ de la forme
+    $n\langle\text{call} b.\text{succ}()\rangle! \in \text{Traces}(C_1)$.
+
+    Comme  $\text{Traces}(C_1) \subseteq \text{Traces}(C_2)$, il existe $s$
+    tel que $C_2 \xrightarrow{s} C_2' \xrightarrow{e}$ et alors $C_2' \downarrow_b$.
+
+    On a donc finalement en recomposant la trace $s$ que $C_2 \parallel C \Rightarrow C_2' \parallel C'$
+    et en déduire que $C_2 \parallel C \Downarrow_b$.
+
+    \item Si $C' \downarrow_b$, on réutilise la même stratégie.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Complétude des traces pour le may testing}
+\vspace{0.3cm}
+\large Pour montrer la complétude, il faut prouver que:
+\[
+\text{Si }C_1 \maypre C_2 \text{ alors } \text{Traces}(C_1) \subseteq \text{Traces}(C_2)
+\]
+L'idée de la preuve est que, pour chaque trace $s$, trouver un composant de test $C$
+tel qu'il est possible de reproduire la trace (\textit{définissabilité}).
+\vspace{0.3cm}\\
+Pour cela, ils construisent inductivement un composant sur la
+longueur de la trace.
+
+Ce composant possède des objets internes qui servent d'état, et qui permettent d'interagir
+avec l'extérieur et simuler chaque action.
+\end{frame}
+
+\begin{frame}
+\centering
+\Large
+
+Conclusion
+
+\end{frame}
+
+\begin{frame}[t]{Conclusion {\small - Avancées}}
+\vspace{0.3cm}
+Ce papier de Alan Jeffrey et Julian Rathke propose les avancées suivantes :
+\begin{itemize}
+    \item Une sémantique totalement abstraite pour le may testing pour des
+    langages concurrents.
+    \item Une notion de définissabilité des traces à partir de composants.
+    \item Il fournit une base pour les raisonnements et preuves formelles
+    sur les objets concurrents.
+\end{itemize}
+Ils ont par la suite réalisé dans un autre article une sémantique d'un langage
+inspiré de Java, fournissant une sémantique opérationnelle basée sur les
+traces d'actions observables, ainsi que d'autres travaux sur la bisimulation.
+\end{frame}
+
+
+\begin{frame}[t]{Conclusion {\small - Perspectives}}
+\vspace{1.4cm}
+Les auteurs proposent de poursuivre les recherches, notamment en explorant
+les liens de la sémantique présentée dans l'article, avec les sémantiques de jeux,
+ainsi que de se pencher sur d'autres caractérisations que le may testing,
+comme la bisimulation ou le must testing qui sont plus utilisées.
+
+Aussi le langage est étendable et il pourrait y avoir la possibilité
+d'ajouter du sous-typage avec les techniques utilisées dans l'article.
+\end{frame}
+
+\nocite{jeffrey2005fully}
+\nocite{jeffrey2005java}
+\nocite{PLSLab}
+
+\begin{frame}[allowframebreaks]{Bibliographie}
+	\printbibliography[heading=none]
+\end{frame}
+
+\end{document}

@@ -1,0 +1,50 @@
+\frametitle{Exemple sur le préordre pour les tests}
+\begin{minipage}{0.35\textwidth}
+\begin{listing}[H]
+\captionsetup{position=above}
+\caption*{\textbf{Code du programme }\(\mathbf{P_1}\)}
+	\begin{minted}[fontsize=\footnotesize]{java}
+class IntRef {
+  int value = 0;
+  int get() {
+      return value;
+  }
+}
+	\end{minted}
+	\end{listing}
+\vspace{-1.0em}
+	\begin{listing}[H]
+
+\captionsetup{position=above}
+\caption*{\textbf{Code du programme }\(\mathbf{P_2}\)}
+\begin{minted}[fontsize=\footnotesize]{java}
+class IntRef {
+  int value = 1;
+  int get() {
+      return value;
+  }
+}
+\end{minted}
+\end{listing}
+	\end{minipage}
+	\hspace{1.8cm}
+	\begin{minipage}{0.5\textwidth}
+	\begin{listing}[H]
+\captionsetup{position=above}
+\caption*{\textbf{Code du test }\(\mathbf{T}\)}
+\begin{minted}[fontsize=\footnotesize]{java}
+void main() {
+    IntRef ref = new IntRef();
+    return ref.get();
+}
+\end{minted}
+\end{listing}
+\vspace{0.7cm}
+
+\onslide<2>
+Le test $T$ appliqué à $P_1$ donne le résultat $0$.\\
+Le test $T$ appliqué à $P_2$ donne le résultat $1$.\\
+
+Par conséquent $P_1 \not\testpre P_2$.
+\vspace{1.1cm}
+\end{minipage}

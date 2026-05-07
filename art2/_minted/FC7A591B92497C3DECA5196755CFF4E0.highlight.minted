@@ -1,0 +1,6 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYGZlt{}call a.f()\PYGZgt{}?
+\PYGZlt{}call b.g()\PYGZgt{}!
+\PYGZlt{}return \PYGZdq{}b\PYGZdq{}\PYGZgt{}?
+\PYGZlt{}return \PYGZdq{}a\PYGZdq{}\PYGZgt{}!
+\end{MintedVerbatim}

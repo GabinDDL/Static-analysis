@@ -1,0 +1,6 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+thread1\PYGZlt{}call ref.set(5)\PYGZgt{}?
+thread2\PYGZlt{}call ref.get()\PYGZgt{}?
+thread2\PYGZlt{}return 5\PYGZgt{}!
+thread1\PYGZlt{}return\PYGZgt{}!
+\end{MintedVerbatim}
