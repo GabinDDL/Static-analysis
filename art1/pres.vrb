@@ -1,0 +1,74 @@
+\frametitle{Exemple de correction pour la file (2/2)}
+\large\textbf{Exemple :}\\
+	\scriptsize
+	\vspace{0.2cm}
+	\begin{minipage}{0.3\textwidth}
+		{\small \textbf{Historique $\mathbf{H}$}}
+		\begin{lstlisting}
+Enq(x) A
+    INC(q.back) A
+    Ok(1) A
+    STORE(q.items[1], x) A
+    OK() A
+Enq(y) B
+    INC(q.back) B
+    Ok(2) B
+    STORE(q.items[2], y) B
+    Ok() B
+Ok() B
+Ok() A
+Deq() C
+    READ(q.back) C
+    Ok(2) C
+    SWAP(q.items[l], NULL) C
+    Ok(x) C
+Ok(x) C
+    \end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.3\textwidth}
+		{\small $\mathbf{A(Lin(H | REP))}$}
+		\begin{lstlisting}
+{[]}
+{[]}
+{[]}
+{[],[x]}
+{[x]}
+{[x]}
+{[x]}
+{[x]}
+{[x],[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y],[y]}
+{[y]}
+{[y]}
+\end{lstlisting}
+	\end{minipage}
+	\begin{minipage}{0.3\textwidth}
+		{\small $\mathbf{Lin(H | ABS)}$}
+		\begin{lstlisting}
+{[],[x]}
+{[],[x]}
+{[],[x]}
+{[],[x]}
+{[],[x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[y],[x,y],[y,x]}
+{[x,y],[y,x]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[y]}
+\end{lstlisting}
+	\end{minipage}

@@ -1,0 +1,995 @@
+
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% ==========================
+% Packages
+% ==========================
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\usetikzlibrary{arrows.meta, positioning}
+
+% ==========================
+% Fonts
+% ==========================
+
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+% ==========================
+% Theme
+% ==========================
+\usetheme{metropolis} % Metropolis
+\usecolortheme{dolphin}
+
+% Colors
+\definecolor{problue}{RGB}{0,8,20}
+\setbeamercolor*{palette primary}{bg=problue, fg=white}
+
+\setbeamercolor{author in head/foot}{bg=problue, fg=white}
+\setbeamercolor{title in head/foot}{bg=problue, fg=white}
+\setbeamercolor{date in head/foot}{bg=problue, fg=white}
+
+% Templates
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.31\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{2ex}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+      \insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber{} / \inserttotalframenumber\hspace{2ex}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% Bib
+
+\addbibresource{references.bib}
+
+% ==========================
+% Presentation infos
+% ==========================
+\title{\textbf{Linéarisabilité: Condition de correction \\pour les objets concurrents}}
+\subtitle{Analyse Statique}
+\author{Gabin Dudillieu}
+\institute{Université Paris Cité}
+\date{Février 2026}
+
+\begin{document}
+
+\frame[plain,noframenumbering]{\titlepage}
+
+\section{Introduction}
+\begin{frame}{Contexte}
+	\begin{minipage}{0.53\textwidth}
+		\vspace{0.7cm}
+		\begin{itemize}
+			\item Provient de l'ACM Transactions on Programming Languages and Systems.
+			      \vspace{0.1cm}
+			\item Réalisé en 1987 par Maurice P. Herlihy et Jeannette Wing.
+			      \vspace{0.1cm}
+			\item Financé par \textit{IBM} et la \textit{Defense Advanced Research Projects Agency}.
+			      \vspace{0.1cm}
+			\item Article sur la linéarisabilité, une condition de correction pour les objets concurrents.
+		\end{itemize}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.46\textwidth}
+		\centering
+		\includegraphics[width=0.35\linewidth]{herlihy.png}\\
+		{\small \textbf{Maurice P. Herlihy}}
+
+		\vspace{0.43cm}
+
+		\includegraphics[width=0.3\linewidth]{wing.jpg}\\
+		{\small \textbf{Jeannette Wing}}
+	\end{minipage}
+\end{frame}
+
+
+\begin{frame}[t]{Systèmes concurrents}
+	\vspace{0.7cm}
+	\Large\textbf{Définition :}
+	\large Collection de processus séquentiels progressant
+	parallélement et qui communiquent à travers des objets partagés et typés.\\
+	\vspace{0.2cm}
+	Chaque objet concurrent possède un type définissant un ensemble de valeurs possibles,
+	et un ensemble d'opérations.
+
+	\vspace{0.9cm}
+	\Large\textbf{Exemples :}
+	\large
+	\begin{itemize}
+		\item Architecture de partage de messages (file de messages, pipe, ...)
+		\item Architecture à mémoire partagée (pile, registres, ...)
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}[t]{Linéarisabilité}
+	\vspace{0.7cm}
+	\Large\textbf{But :}
+	\large Donner un sens aux entrelacements d'opérations sur un même objet par plusieurs processus
+	et définir les comportements acceptables ou non.\\
+
+	\vspace{0.9cm}
+	\Large\textbf{Exemple :}
+	\vspace{0.2cm}
+	\large
+	Une file comme objet concurrent avec comme opérations
+	\begin{itemize}
+		\item Opération \textit{Enq} pour insérer un élément dans la file
+		\item Opération \textit{Deq} pour enlever et récupérer le premier élément ajouté de la file
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Exemples de comportements acceptables ou non (1/2)}
+	\centering
+	\vspace{0.3cm}
+	\begin{tikzpicture}[thick]
+		% Processus A
+		% Segment avec barres aux extrémités
+		\draw (-2,2) -- (1,2);
+		\draw (-2,1.9) -- (-2,2.1); % barre gauche
+		\draw (1,1.9) -- (1,2.1); % barre droite
+		\node[left] at (0.35,2.3) {$Enq(x)\ A$};
+
+		\draw (5,2) -- (7,2);
+		\draw (5,1.9) -- (5,2.1);
+		\draw (7,1.9) -- (7,2.1);
+		\node[left] at (6.8,2.3) {$Deq(y)\ A$};
+
+		\draw (8,2) -- (10,2);
+		\draw (8,1.9) -- (8,2.1);
+		\node[left] at (9.8,2.3) {$Enq(z)\ A$};
+		\node[right] at (10,2) {$. . . .$};
+
+		% Processus B
+		\draw (-1.5,1) -- (0.5,1);
+		\draw (-1.5,0.9) -- (-1.5,1.1);
+		\draw (0.5,0.9) -- (0.5,1.1);
+		\node[left] at (0.35,1.3) {$Enq(y)\ B$};
+
+		\draw (2,1) -- (4,1);
+		\draw (2,0.9) -- (2,1.1);
+		\draw (4,0.9) -- (4,1.1);
+		\node[left] at (3.8,1.3) {$Deq(x)\ B$};
+	\end{tikzpicture}\\
+	\vspace{0.23cm}
+	{\small $\mathbf{H_1}$ $\mathbf{(acceptable)}$}
+
+	\vspace{0.83cm}
+	\begin{tikzpicture}[thick]
+		% Processus A
+		% Segment avec barres aux extrémités
+		\draw (-2,2) -- (0,2);
+		\draw (-2,1.9) -- (-2,2.1); % barre gauche
+		\draw (0,1.9) -- (0,2.1); % barre droite
+		\node[left] at (-0.2,2.3) {$Enq(x)\ A$};
+
+		\draw (2.5,2) -- (5,2);
+		\draw (2.5,1.9) -- (2.5,2.1);
+		\draw (5,1.9) -- (5,2.1);
+		\node[left] at (4.6,2.3) {$Deq(y)\ A$};
+
+		% Processus B
+		\draw (1,1) -- (3,1);
+		\draw (1,0.9) -- (1,1.1);
+		\draw (3,0.9) -- (3,1.1);
+		\node[left] at (2.8,1.3) {$Enq(y)\ B$};
+	\end{tikzpicture}\\
+	\vspace{0.23cm}
+	{\small $\mathbf{H_2}$ $\mathbf{(non}$ $\mathbf{acceptable)}$}
+\end{frame}
+
+\begin{frame}[t]{Exemples de comportements acceptables ou non (2/2)}
+	\centering
+	\vspace{0.3cm}
+	\begin{tikzpicture}[thick]
+		% Processus A
+		% Segment avec barres aux extrémités
+		\draw (-2,2) -- (1,2);
+		\draw (-2,1.9) -- (-2,2.1); % barre gauche
+		\node[left] at (0.35,2.3) {$Enq(x)\ A$};
+		\node[right] at (1,2) {$. . . .$};
+
+		% Processus B
+		\draw (-1,1) -- (2,1);
+		\draw (-1,0.9) -- (-1,1.1);
+		\draw (2,0.9) -- (2,1.1);
+		\node[left] at (1.35,1.3) {$Deq(x)\ B$};
+	\end{tikzpicture}\\
+	\vspace{0.23cm}
+	{\small $\mathbf{H_3}$ $\mathbf{(acceptable)}$}
+
+	\vspace{0.83cm}
+	\begin{tikzpicture}[thick]
+		% Processus A
+		% Segment avec barres aux extrémités
+		\draw (-2,2) -- (0,2);
+		\draw (-2,1.9) -- (-2,2.1); % barre gauche
+		\draw (0,1.9) -- (0,2.1); % barre droite
+		\node[left] at (-0.2,2.3) {$Enq(x)\ A$};
+
+		\draw (2.5,2) -- (5,2);
+		\draw (2.5,1.9) -- (2.5,2.1);
+		\draw (5,1.9) -- (5,2.1);
+		\node[left] at (4.6,2.3) {$Deq(y)\ A$};
+
+		% Processus B
+		\draw (-1,1) -- (1,1);
+		\draw (-1,0.9) -- (-1,1.1);
+		\draw (1,0.9) -- (1,1.1);
+		\node[left] at (0.8,1.3) {$Enq(y)\ B$};
+
+		\draw (3.75,1) -- (6.25,1);
+		\draw (3.75,0.9) -- (3.75,1.1);
+		\draw (6.25,0.9) -- (6.25,1.1);
+		\node[left] at (5.85,1.3) {$Deq(y)\ B$};
+	\end{tikzpicture}\\
+	\vspace{0.23cm}
+	{\small $\mathbf{H_4}$ $\mathbf{(non}$ $\mathbf{acceptable)}$}
+\end{frame}
+
+\section{Modèle du système}
+
+
+\begin{frame}[t,fragile]{Historique}
+	\Large\textbf{Définition :}
+	\large Séquence finie d'évènements sur des opérations d'un objet\\
+	par un processus.\\
+	\vspace{0.1cm}
+	Il y a 2 types d'évènements :
+	\begin{itemize}
+		\item Invocation $\langle x\,op(args*)\,A \rangle$
+		\item Résultat $\langle x\,term(args*)\,A \rangle$
+	\end{itemize}
+	La condition de terminaison si elle s'est bien passée est marquée \textit{Ok}.
+
+	\vspace{0.1cm}
+	\Large\textbf{Exemple :}
+	\large
+	\begin{lstlisting}
+q Enq(x) A
+q Enq(y) B
+q Ok() A
+q Ok() B
+	    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[t,fragile]{Historiques séquentiels et concurrents}
+	\Large\textbf{Définition :}
+	\large Un historique est séquentiel si:\\
+	\begin{itemize}
+		\item Son premier évènement est une invocation.
+		\item Chaque invocation sauf potentiellement la dernière est suivie d'une réponse.
+		\item Chaque réponse sauf potentiellement la dernière, est suivie d'une invocation.
+	\end{itemize}
+	Un historique non séquentiel est concurrent.\\
+	\vspace{0.1cm}
+	\normalsize
+	\vspace{0.3cm}
+	\hspace{1.5cm}
+	\begin{minipage}{0.38\textwidth}
+		{\small \textbf{Historique séquentiel}}
+		\begin{lstlisting}
+q Enq(x) A
+q Ok() A
+q Enq(y) B
+q Ok() B
+	    \end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.38\textwidth}
+		{\small \textbf{Historique concurrent}}
+		\begin{lstlisting}
+q Enq(x) A
+q Enq(y) B
+q Ok() A
+q Ok() B
+	    \end{lstlisting}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}[t,fragile]{Sous-historiques, historiques complets et historiques à un seul objet}
+	\vspace{0.3cm}
+	\onslide<1->{
+		\large \textbf{Sous-historique de processus :}\\Sous-séquences des évènements de $H$ avec comme processus $P$ noté $H\,|\,P$.\\
+	}
+	\vspace{0.2cm}
+	\onslide<2->{
+		\large \textbf{Sous-historique d'objet :}\\Sous-séquences des évènements de $H$ sur un objet $x$ noté $H\,|\,x$.\\
+	}
+	\vspace{0.2cm}
+	\onslide<3->{
+		\large \textbf{Historique complet :}\\Sous-séquence maximale d'un historique $H$ contenant uniquement des invocations possédant une réponse, noté $Complete(H)$.\\
+	}
+	\vspace{0.2cm}
+	\onslide<4->{
+		\large \textbf{Historique à un seul objet :}\\Historique avec des évènements associés à un seul et même objet.\\
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Équivalence entre historiques, fermé par préfixe et bien formé}
+	\vspace{0.3cm}
+	\onslide<1->{
+		\large \textbf{Équivalence :}\\Soit $H_1$ et $H_2$ deux historiques, $H_1 \sim H_2 \iff \forall P \in H_1 \cup H_2, H_1 | P = H_2 | P$.\\
+	}
+	\vspace{0.2cm}
+	\onslide<2->{
+		\large \textbf{Ensemble d'historiques fermé par préfixe :}\\Soit $S$ un ensemble d'historique, $S$ est fermé par préfixe si et seulement si\\
+		pour tout $H \in S, prefix(H) \in S$.\\
+	}
+	\vspace{0.2cm}
+	\onslide<3->{
+		\large \textbf{Historique bien formé :}\\Soit $H$ un historique, $H$ est bien formé si et seulement si pour tout $H|P \in H$, $H|P$ est séquentiel.\\
+	}
+	\vspace{0.5cm}
+	\onslide<4->{
+		On admettra que tous les historiques présents par la suite seront bien formés.
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Opérations, spécification séquentielle et légalité}
+	\vspace{0.1cm}
+	\onslide<1->{
+		\large \textbf{Opération :}\\Paire composée d'une invocation et de sa réponse associée dans un historique, notée $[x\,inv/res\,A]$.\\
+		Une invocation est dite "en attente" si elle n'a pas de réponse associée dans l'historique.\\
+	}
+	\vspace{0.2cm}
+	\onslide<2->{
+		\large \textbf{Spécification séquentielle :}\\Pour un objet concurrent $x$, une spécification séquentielle est un ensemble d'historiques à un seul objet $x$
+		et fermé par préfixe.\\
+	}
+	\vspace{0.2cm}
+	\onslide<3->{
+		\large \textbf{Historique légal :}\\Soit $H$ un historique séquentiel, $H$ est légal si et seulement si pour tout $H|x \in H$, $H|x$ appartient à
+		la spécification séquentielle de $x$.\\
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple spécification séquentielle}
+	\large
+	Soit $q$ une file dotée des opérations $Enq$ et $Deq$.\\
+	\vspace{0.3cm}
+	En utilisant le style axiomatique de Larch, les axiomes de pré et post conditions pour les 2 opérations de file sont :\\
+	\vspace{0.8cm}
+	\hspace{1cm}
+	\begin{minipage}{0.45\textwidth}
+		{\small \textbf{Axiomes pour $Enq$}}
+		\normalsize
+
+		\begin{lstlisting}
+// Pré condition
+{true}
+// Réponse attendue
+Enq(e) / Ok()
+// Post condition
+{q' = ins(q, e)}
+		\end{lstlisting}
+	\end{minipage}
+	\begin{minipage}{0.38\textwidth}
+		{\small \textbf{Axiomes pour $Deq$}}
+		\normalsize
+		\begin{lstlisting}
+// Pré condition
+{q <> 0}
+// Réponse attendue
+Deq() / Ok(e)
+// Post condition
+{q' = rest(q) ^ e = first(q)}
+	    \end{lstlisting}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}[t,fragile]{Ordre partiel sur les historiques}
+	\vspace{0.5cm}
+	\Large\textbf{Définition :}
+	\large Un historique induit un ordre partiel irréflexif $<_H$\\
+	sur les opérations :\\
+	\begin{equation*}
+		\text{Soit}\,e_0,\,e_1 \in H,\, e_0 <_H e_1\,\text{si}\,res(e_0)\,\text{précède}\,inv(e_1)
+	\end{equation*}\\
+	\vspace{0.5cm}
+	Pour $e_0, e_1 \in H$, si $e_0 \nless_H e_1$ et $e_1 \nless_H e_0$, alors les opérations $e_0$ et $e_1$
+	sont concurrentes.\\
+	\vspace{0.5cm}
+	Si $H$ est séquentiel, $<_H$ est un ordre total.
+\end{frame}
+
+\begin{frame}[t,fragile]{Linéarisabilité}
+	\vspace{0.8cm}
+	\Large\textbf{Définition :}
+	\large Soit $H$ un historique, $H$ est linéarisable s'il peut être étendu en ajoutant des réponses, à un historique $H'$ tel que :\\
+	\begin{align}
+		 & complete(H') \sim S\:\text{tel que}\:S\:\text{est un historique séquentiel légal} \\
+		 & <_H\;\subseteq\;<_S
+	\end{align}\\
+	\vspace{0.5cm}
+	$S$ est appelée linéarisation de $H$.
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple linéarisabilité (1/2)}
+	Soit $\cdot$ la concaténation d'évènements.\\
+	\vspace{0.5cm}
+	\hspace{1.3cm}
+	\begin{minipage}{0.4\textwidth}
+		{\small {$\mathbf{H_1 \cdot \langle q\:Ok()\:A\rangle}$ \textbf{linéarisable}}}
+		\begin{lstlisting}
+q Enq(x) A
+q Ok() A
+q Enq(y) B
+q Ok() B
+q Deq() B
+q Ok(x) B
+q Deq() A
+q Ok(y) A
+q Enq(z) A
+q Ok() A
+	    \end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.38\textwidth}
+		{\small $\mathbf{H_2}$  \textbf{non linéarisable}}
+		\begin{lstlisting}
+q Enq(x) A
+q Ok() A
+q Enq(y) B
+q Deq() A
+q Ok() B
+a Ok(y) A
+
+
+
+.
+	    \end{lstlisting}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple linéarisabilité (2/2)}
+	\vspace{0.5cm}
+	\hspace{1.3cm}
+	\begin{minipage}{0.4\textwidth}
+		{\small {$\mathbf{H_3 \cdot \langle q\:Ok()\:A\rangle}$ \textbf{linéarisable}}}
+		\begin{lstlisting}
+q Enq(x) A
+q Ok() A
+q Deq() B
+q Ok() B
+
+
+
+
+
+.
+	    \end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.38\textwidth}
+		{\small $\mathbf{H_4}$  \textbf{non linéarisable}}
+		\begin{lstlisting}
+q Enq(x) A
+q Enq(y) B
+q Ok() A
+q Ok() B
+q Deq() A
+q Deq() B
+q Ok(y) A
+q Ok(x) B
+
+.
+\end{lstlisting}
+	\end{minipage}
+\end{frame}
+
+\section{Propriétés de la linéarisabilité}
+
+\begin{frame}[t,fragile]{Localité}
+	\vspace{0.8cm}
+	\onslide<1->{
+		\Large\textbf{Définition :}
+		\large Une propriété est locale si pour un système donné, P est satisfait pour le système entier si
+		chaque objet individuel du système satisfait P.\\
+	}
+	\vspace{0.8cm}
+	\onslide<2->{
+		\Large\textbf{Formalisation pour la linéarisabilité :}
+		\large $H$ est linéarisable si et seulement si, pour chaque objet $x \in H$, $H | x$ est linéarisable.\\
+	}
+	\vspace{0.8cm}
+	\onslide<3->{
+		\Large\textbf{Preuve :}
+		\large Construction d'un ordre partiel $<$ qui contient $<_H$ et tous les $<_x$, les ordres des linéarisations
+		des $H | x$ afin d'induire un historique séquentiel légal.
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Non-Blocage (1/2)}
+	\vspace{0.5cm}
+	\onslide<1->{
+		\Large\textbf{Définition :}
+		\large Un système concurrent est non bloquant si l'attente d'une invocation totalement définie n'est jamais
+		requise pour la complétion d'une autre invocation.\\
+	}
+	\vspace{1cm}
+	\onslide<2->{
+		\Large\textbf{Formalisation pour la linéarisabilité :}
+		\large Soit $inv$ une invocation d'une opération totale.
+		Si $\langle x\: inv \: P \rangle$ est en attente dans un historique linéarisable, alors il existe une réponse
+		$\langle x\: res \: P \rangle$ tel que $H \cdot \langle x\: res \: P \rangle$ est linéarisable.\\
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Non-Blocage (2/2)}
+	\vspace{0.15cm}
+	\Large\textbf{Preuve :}
+	\vspace{0.1cm}
+	\large Soit $H$ un historique linéarisable et $inv$ une invocation en attente.\\
+	\vspace{0.1cm}
+	Soit $S$ une linéarisation de $H$.\\
+	\vspace{0.5cm}
+	Si $S$ possède la réponse de $inv$, c'est bon car $S$ est aussi une linéarisation de $H \cdot \langle x\: res \: P \rangle$.\\
+	\vspace{0.5cm}
+	Sinon, $\langle x\: inv \: P \rangle \notin S$ car $S$ ne contient que des invocations avec réponse.\\
+	\vspace{0.1cm}
+	Comme l'opération est totale, il existe $res$ tel que $S' = S \cdot \langle x\: inv \: P \rangle \cdot \langle x\: res \: P \rangle$, un historique
+	séquentiel légal qui est aussi une linéarisation de $H$ et $H \cdot \langle x\: res \: P \rangle$.
+\end{frame}
+
+\section{Vérifier qu'une implémentation est linéarisable}
+
+\begin{frame}[t,fragile]{Implémentation (1/2)}
+	\vspace{0.3cm}
+	\onslide<1->{
+		\Large\textbf{Définition :}
+		\large Ensemble d'historiques où les évènements concernent uniquement 2 objets :
+		\begin{itemize}
+			\item $ABS$ pour l'objet abstrait
+			\item $REP$ pour la représentation de l'objet
+		\end{itemize}
+	}
+	\vspace{0.5cm}
+	\onslide<2->{
+		Une implémentation possède 2 propriétés :
+		\begin{itemize}
+			\item Pour chaque $H$ de l'implémentation, $H | ABS$ et $H | REP$ sont bien formés.
+			\item Pour chaque $H$ de l'implémentation, chaque opération de $H | REP$ est incluse dans l'intervalle d'une opération de $H | ABS$.
+		\end{itemize}
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Implémentation (2/2)}
+	\Large\textbf{Exemple :}
+	\normalsize
+	Soit une file avec les 2 opération Enq et Deq.\\
+	Enq est implémentée par la séquence d'opérations r11, et Deq par la séquence r21, r22.\\
+	\vspace{0.1cm}
+	Une séquence d'opération possible est :\\
+	\vspace{0.1cm}
+	\begin{lstlisting}
+	            ABS Enq(x) A
+		    REP r11() A
+		    ABS Enq(y) B
+		    REP r11() B
+		    ABS Ok() B
+		    ABS Deq() B
+		    REP r21() B
+		    REP r22() B
+		    ABS Ok(y) B
+		    REP r12() A
+		    ABS Ok() A
+	    \end{lstlisting}
+
+\end{frame}
+
+
+\begin{frame}[t,fragile]{Correction}
+	\vspace{1.5cm}
+	\onslide<1->{
+		\Large\textbf{Définition :}\\
+		\vspace{0.1cm}
+		\large Une implémentation est correcte en respectant la spécification de $ABS$ si et seulement si pour tout $H$ pour l'implémentation,
+		$H | ABS$ est linéarisable.\\
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Correction dans un modèle séquentiel (1/2)}
+	\vspace{0.5cm}
+	\large
+	\onslide<1->{
+		L'ensemble des valeurs de représentation "légales" sont caractérisées par\\ un invariant $I : REP -> Bool$.\\
+	}
+	\vspace{0.4cm}
+	\onslide<2->{
+		Le sens d'une représentation "légale" est donné par une fonction abstraite $A$, uniquement définie pour les représentations qui satisfont l'invariant.\\
+	}
+	\vspace{0.4cm}
+	\onslide<3->{
+		Dans le monde séquentiel, $A$ est de type $A : REP -> ABS$.\\
+		De plus, une opération abstraite est implémentée par une séquence d'opérations de représentation,
+		avec le prédicat qui doit être vérifié au début et à la fin de ces séquences.
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Correction dans un modèle séquentiel (2/2)}
+	\large
+	\vspace{1.5cm}
+	\Large\textbf{Définition :}
+	\large
+	Une séquence d'opération de représentation d'une opération abstraite est correcte si et seulement si il existe I et A tel que la séquence conduit
+	une valeur de représentation légale $r$ vers une autre valeur de représentation légale $r'$, et que l'opération abstraite conduit une valeur abstraite
+	$A(r)$ vers une autre valeur abstraite $A(r')$.
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple d'implémentation de modèle concurrentiel}
+	\begin{lstlisting}
+queueRep = {back : int, items : array : item list}
+	    \end{lstlisting}
+
+	\begin{lstlisting}
+Enq = proc(q : queueRep, x : item) {
+    i : int := INC(q.back)   // Alloue une case mémoire dans la file
+    STORE(q.items[i], x)    // Ajoute l'élément à la file
+}
+				    \end{lstlisting}
+	{\small \textbf{}}
+	\begin{lstlisting}
+Deq = proc(q : queueRep, x : item) returns (item) {
+    while true {
+        range : int = READ(q.back) - 1
+        for i : int in 1..range {
+            x : item := SWAP(q.items[i], NULL)
+            if x != NULL { return(x) }
+        }
+    }
+}
+	    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[t,fragile]{Correction dans un modèle concurrentiel}
+	\vspace{0.5cm}
+	\large
+	\onslide<1->{
+		Dans un modèle concurrentiel, la correction est semblable, mais caractériser un I et un A est plus compliqué.
+	}\\
+	\vspace{0.8cm}
+	\onslide<2->{
+		I doit être défini aussi entre les opérations de représentations afin que chaque valeur reste "légale".
+	}\\
+	\vspace{0.8cm}
+	\onslide<3->{
+		A doit être non déterministe et avoir la signature : $REP -> 2^{ABS}$
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple du problème du déterminisme de A (1/3)}
+	\Large\textbf{Exemple :}\\
+	\vspace{0.3cm}
+	\normalsize
+
+	\begin{minipage}{0.4\textwidth}
+		\begin{lstlisting}
+Enq(x) A
+Enq(y) B
+    INC(q.back) A
+    Ok(1) A
+    INC(q.back) B
+    Ok(2) B
+    STORE(q.items[2], y) B
+    Ok() B
+Ok() B
+\end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\textwidth}
+		Les valeurs possibles de A(r) à la fin sont [y], [x, y], [y, x]
+	\end{minipage}
+	\hspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple du problème du déterminisme de A (2/3)}
+	\Large\textbf{Contre exemple en choisissant A(r) = [x, y] :}\\
+	\vspace{0.3cm}
+	\normalsize
+
+	\begin{minipage}{0.4\textwidth}
+		\begin{lstlisting}
+Deq() C
+    READ(q.back) C
+    Ok(2) C
+    SWAP(q.items[1], NULL) C
+    Ok(NULL) C
+    SWAP(q.items[2], NULL) C
+    Ok(y) C
+Ok(y) C
+\end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\textwidth}
+		Ici A(r) = [x, y] n'est pas une bonne fonction abstraite car la valeur de représentation à la fin devrait être [y, x].
+	\end{minipage}
+	\hspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple du problème du déterminisme de A (3/3)}
+	\Large\textbf{Contre exemple en choisissant A(r) = [y, x] :}\\
+	\vspace{0.3cm}
+	\normalsize
+
+	\begin{minipage}{0.4\textwidth}
+		\begin{lstlisting}
+	STORE(q.items[1], x) A
+	Ok() A
+Ok() A
+Deq() C
+    READ(q.back) C
+    Ok(2) C
+    SWAP(q.items[1], NULL) C
+    Ok(x) C
+Ok(x) C
+\end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\textwidth}
+		Ici A(r) = [y, x] n'est pas une bonne fonction abstraite car la valeur de représentation à la fin devrait être [x, y].
+	\end{minipage}
+	\hspace{0.1cm}
+\end{frame}
+
+\begin{frame}[t,fragile]{Valeur linéarisée}
+	\Large\textbf{Définition :}
+	\large Valeur d'un objet à la fin d'une linéarisation.\\
+	\vspace{0.1cm}
+	L'ensemble des valeurs linéarisées à la fin d'un historique $H$ est noté $Lin(H)$.\\
+	\vspace{0.1cm}
+	\large
+	\vspace{0.2cm}
+	\hspace{1.0cm}
+	\begin{minipage}{0.4\textwidth}
+		{\small \textbf{Historique}}
+		\begin{lstlisting}
+
+Enq(x) A
+Enq(y) B
+Ok() B
+Ok() A
+Deq() C
+Ok(x) C
+
+
+.
+    \end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.38\textwidth}
+		{\small \textbf{Valeurs linéarisées}}
+		\begin{lstlisting}
+{[]}
+{[], [x]}
+{[], [x], [y], [x, y], [y, x]}
+{[y], [y, x], [x, y]}
+{[x, y], [y, x]}
+{[x], [y], [x, y], [y, x]}
+{[y]}
+
+
+.
+\end{lstlisting}
+	\end{minipage}
+	\hspace{1.5cm}
+\end{frame}
+
+\begin{frame}[t,fragile]{Méthode de vérification de correction}
+	\vspace{0.5cm}
+	\large
+	\onslide<1->{
+		Pour montrer la correction d'une implémentation, on suppose tout d'abord que l'implémentation de l'objet $r$ est correcte,
+		et donc que $H | REP$ est linéarisable car $H | REP$ est séquentiel, légal et garde l'ordre de $H$.
+	}\\
+	\vspace{0.8cm}
+	\onslide<2->{
+		Il faut démontrer la propriété suivante sur l'implémentation :
+		\begin{equation*}
+			\forall r \in Lin(H | REP),\: I(R) = true \land A(r) \subseteq Lin(H | ABS)
+		\end{equation*}
+	}\\
+	\onslide<3->{
+		Comme $Lin(H | ABS)$ est non vide, $H | ABS$ est linéarisable.
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple de correction pour la file (1/2)}
+	\vspace{0.5cm}
+	\large
+	\onslide<1->{
+		Soit $H | REP$ un historique complet d'une représentation de la file. Si $r$ est une valeur linéarisée de $H | REP$, $r.items$ représentent les éléments de $r$.
+	}\\
+	\vspace{0.5cm}
+	\onslide<2->{
+		Prenons $<_r$ l'ordre partiel tel que $x <_r$ si et seulement si $STORE(x)$ arrive avant $INC$ pour y.
+		Pour une file $q$, on dénote $<_q$ l'ordre total sur les items de $q$.
+	}\\
+	\vspace{0.5cm}
+	\onslide<3->{
+		On définit l'invariant :
+		\begin{equation*}
+			I = (r.back \ge 1) \land (\forall i, i \ge r.back \implies r.items[i] = NULL) \land (lbound(r.items) = 1)
+		\end{equation*}
+		Et on définit la fonction abstraite :
+		\begin{equation*}
+			A(r) = {q | items(r) = items(q) \land <_r \subseteq <_q}
+		\end{equation*}
+	}
+\end{frame}
+
+\begin{frame}[t,fragile]{Exemple de correction pour la file (2/2)}
+	\large\textbf{Exemple :}\\
+	\scriptsize
+	\vspace{0.2cm}
+	\begin{minipage}{0.3\textwidth}
+		{\small \textbf{Historique $\mathbf{H}$}}
+		\begin{lstlisting}
+Enq(x) A
+    INC(q.back) A
+    Ok(1) A
+    STORE(q.items[1], x) A
+    OK() A
+Enq(y) B
+    INC(q.back) B
+    Ok(2) B
+    STORE(q.items[2], y) B
+    Ok() B
+Ok() B
+Ok() A
+Deq() C
+    READ(q.back) C
+    Ok(2) C
+    SWAP(q.items[l], NULL) C
+    Ok(x) C
+Ok(x) C
+    \end{lstlisting}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.3\textwidth}
+		{\small $\mathbf{A(Lin(H | REP))}$}
+		\begin{lstlisting}
+{[]}
+{[]}
+{[]}
+{[],[x]}
+{[x]}
+{[x]}
+{[x]}
+{[x]}
+{[x],[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y]}
+{[x,y],[y]}
+{[y]}
+{[y]}
+\end{lstlisting}
+	\end{minipage}
+	\begin{minipage}{0.3\textwidth}
+		{\small $\mathbf{Lin(H | ABS)}$}
+		\begin{lstlisting}
+{[],[x]}
+{[],[x]}
+{[],[x]}
+{[],[x]}
+{[],[x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[],[x],[y],[x,y],[y,x]}
+{[y],[x,y],[y,x]}
+{[x,y],[y,x]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[x,y],[y,x],[x],[y]}
+{[y]}
+\end{lstlisting}
+	\end{minipage}
+\end{frame}
+
+\section{Preuves sur un objet linéarisable}
+
+\begin{frame}[t]{Exemple de preuve sur une file (1/4)}
+	\vspace{1.0cm}
+	\Large\textbf{But :}
+	\large En supposant que les éléments de la file $q$ sont uniques, et supposons les axiomes définis précédemment, montrons le lemme suivant :\\
+	\vspace{0.7cm}
+	\Large\textbf{Lemme :}
+	\large \begin{align*}
+		 & \text{Pour une file séquentielle $q$,} \text{ si } Enq(x) \text{ précède Enq(y)}, \\
+		 & \text{alors } Deq(y) \text{ ne peut pas arriver avant } Deq(x)\text{.}
+	\end{align*}
+\end{frame}
+
+\begin{frame}[t]{Exemple de preuve sur une file (2/4)}
+	\vspace{0.3cm}
+	\Large\textbf{Théorème :}
+	{\large
+		\begin{align*}
+			 & \text{Soient } Enq(x), Enq(y), Deq(x),\: Deq(y) \text{ des opérations complètes sur } H                          \\
+			 & \text{telles que } Enq(x) \text{ précède } Enq(y), \text{ alors } Deq(y) \text{ ne précède pas } Deq(x) \text{.}
+		\end{align*}}\\
+	\vspace{0.1cm}
+	\onslide<2->{
+	\Large\textbf{Preuve :}\\
+	\vspace{0.2cm}
+	\large
+	Supposons que $Deq(y)$ précède $Deq(x)$. On considère une linéarisation de $H$.\\
+	\vspace{0.1cm}
+	Soit $q_i$ et $q_j$ les valeurs de $q$ qui suivent les opérations $Deq(x)$ et $Deq(y)$ respectivement.\\
+	On a $j < i$, donc $q_{j - 1} = [x, ..., y, ...]$, ce qui contredit que $Enq(x)$ précède $Enq(y)$.
+		}
+\end{frame}
+
+\begin{frame}[t]{Exemple de preuve sur une file (3/4)}
+	\vspace{0.3cm}
+	\Large\textbf{Théorème :}
+	{\large
+		\begin{align*}
+			 & \text{Si } Enq(x) \text{ précède } Enq(y), \text{ et qu'on a } Deq(y), \text{alors il existe }           \\
+			 & Deq(x) \text{ qui précède } Deq(y), \text{ou alors } Deq(x) \text{ et } Deq(y) \text{ sont concurrents.}
+		\end{align*}}\\
+	\vspace{0.1cm}
+	\onslide<2->{
+		\Large\textbf{Preuve :}\\
+		\vspace{0.2cm}
+		\large
+		Considérons une linéarisation.\\
+		Supposons qu'il n'existe pas de $Deq(x)$ qui précède $Deq(y)$.\\
+		\vspace{0.1cm}
+		Prenons $q_j$ la valeur de $q$ qui suit $Deq(y)$.\\
+		Si on a $Deq(y)$ sans qu'un $Deq(x)$ le précède, la valeur de $q_{j - 1}$ devrait être $[y, ..., x, ...]$,
+		ce qui contredit le fait que $Enq(x)$ précède $Enq(y)$.
+	}
+\end{frame}
+
+\begin{frame}[t]{Exemple de preuve sur une file (4/4)}
+	\vspace{0.3cm}
+	\Large\textbf{Théorème :}
+	{\large
+		\begin{align*}
+			 & \text{Soit un } Deq(x), \text{ alors } Enq(x) \text{ existe et } Deq(x) \text{ ne précède pas } Enq(x) \text{.}
+		\end{align*}}\\
+	\vspace{0.1cm}
+	\onslide<2->{
+	\Large\textbf{Preuve :}\\
+	\vspace{0.2cm}
+	\large
+	Considérons une linéarisation.\\
+	Supposons que $Deq(x)$ précède $Enq(x)$.\\
+	\vspace{0.1cm}
+	Soient $q_i$ et $q_j$ les valeurs de $q$ qui suivent respectivement $Enq(x)$ et $Deq(x)$.\\
+	D'après notre hypothèse, $j < i$, et donc $q_{j-1} = [x, ...]$, et on a $q_i = [..., x]$,
+	ce qui implique par l'unicité de $x$ dans $q$ que $i \leq j-1 < j$, ce qui contredit $j < i$.
+	}
+\end{frame}
+
+\section{Conclusion}
+
+\nocite{herlihy1990linearizability}
+
+\begin{frame}[allowframebreaks]{Bibliographie}
+	\printbibliography[heading=none]
+\end{frame}
+
+\end{document}

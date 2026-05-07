@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.17
+[0] Config.pm:310> INFO - Logfile is 'pres.blg'
+[56] biber:340> INFO - === Sun Feb 22, 2026, 23:39:38
+[67] Biber.pm:418> INFO - Reading 'pres.bcf'
+[120] Biber.pm:972> INFO - Found 1 citekeys in bib section 0
+[131] Biber.pm:4383> INFO - Processing section 0
+[139] Biber.pm:4574> INFO - Looking for bibtex file 'references.bib' for section 0
+[140] bibtex.pm:1713> INFO - LaTeX decoding ...
+[143] bibtex.pm:1518> INFO - Found BibTeX data source 'references.bib'
+[179] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[179] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[179] Biber.pm:4203> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[179] Biber.pm:4209> INFO - No sort tailoring available for locale 'en-US'
+[181] bbl.pm:654> INFO - Writing 'pres.bbl' with encoding 'UTF-8'
+[182] bbl.pm:757> INFO - Output to pres.bbl
